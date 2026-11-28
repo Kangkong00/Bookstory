@@ -1,2 +1,5 @@
 node_modules
 out
+
+# Flow 원본 영상은 드라이브에만 둔다(CLAUDE.md 자료 보관 규칙). 위치는 video/public/vid/README.md
+public/vid/*.mp4
