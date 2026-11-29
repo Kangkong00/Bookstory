@@ -128,7 +128,8 @@ const S=[
 <li><b>Use your own OAuth credentials</b>에 체크</li>
 <li>OAuth Client ID, OAuth Client secret에 6단계 값 붙여넣기 → <b>Close</b></li>
 </ul></li>
-<li>왼쪽 <b>Step 1</b> 맨 아래 "Input your own scopes" 칸에 아래를 그대로 붙여 넣고 <b>Authorize APIs</b>를 누릅니다.<div class="row"><span class="val">https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/drive.readonly</span><button data-copy="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/drive.readonly">복사</button></div></li>
+<li>왼쪽 <b>Step 1</b>의 "Input your own scopes" 칸은 <b>비워 두고</b>, 그 위 <b>목록에서 체크</b>합니다. (칸에 두 줄을 붙여 넣으면 하나로 붙어 "invalid_scope" 오류가 납니다)
+<ul style="margin:6px 0 0;padding-left:18px"><li><b>YouTube Data API v3</b>를 펼치고 <code>.../auth/youtube.upload</code> 체크</li><li><b>Drive API v3</b>를 펼치고 <code>.../auth/drive.readonly</code> 체크</li><li><b>Authorize APIs</b> 누르기</li></ul></li>
 <li>계정을 고르라고 하면 <b>엇이야기 계정</b>을 고릅니다. 채널을 고르라고 하면 <b>엇이야기</b> 채널을 고릅니다.</li>
 <li>"Google에서 확인하지 않은 앱" 경고가 나오면 <b>고급</b> → <b>엇이야기 업로더(으)로 이동</b>을 누릅니다.</li>
 <li>권한 체크 상자가 나오면 <b>모두 체크</b>하고 <b>계속</b>을 누릅니다.</li>
