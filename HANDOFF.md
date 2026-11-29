@@ -7,6 +7,7 @@
 ## 0. 한 줄 요약
 **2026-11-28 갱신**: 1화는 v2「두꺼비 근무 일지」(면접관 결말)로 재기획했고, 가편집 v6(`samples/ep01v2_가편집_v6.mp4`, Remotion `B2`)가 대표 판정으로 통과했다. 다음은 영상 단계다. 기록은 `plan/` 폴더(비트 시트 v2.1, Flow 작업표, 블라인드 검수 1~5차).
 
+**1화 게시 완료(2026-11-29)**: https://youtube.com/shorts/U3dUY3BNMnk (공개). 비공개 잠금 없음 확인.
 **자동 게시(2026-11-29)**: 엇이야기 채널(별도 구글 계정)에 GitHub Actions `유튜브 업로드`(.github/workflows/youtube-upload.yml)로 올린다. 입력: 드라이브 완성본 파일 ID, 제목, 설명, 태그, 공개 범위. 열쇠는 저장소 Secrets(YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN). 설정 안내: plan/유튜브_자동게시_설정안내.html. 구글 앱 게시용 홈페이지는 공개 저장소 Kangkong00/eot-iyagi의 gh-pages.
 
 (아래는 2026-11-25 원래 기록)
