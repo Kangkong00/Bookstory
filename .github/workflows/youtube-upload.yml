@@ -1,0 +1,50 @@
+name: 유튜브 업로드
+
+# 손으로(또는 Claude가) 실행할 때만 돈다. 열쇠는 저장소 비밀(Secrets)에서만 읽는다.
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "드라이브 완성본 영상 파일 ID"
+        required: true
+      title:
+        description: "영상 제목"
+        required: true
+      description:
+        description: "영상 설명(줄바꿈은 \\n)"
+        required: false
+        default: ""
+      tags:
+        description: "태그(쉼표로 구분)"
+        required: false
+        default: "콩쥐팥쥐,전래동화,동화비틀기,엇이야기"
+      privacy:
+        description: "공개 범위(private, unlisted, public). 첫 시험은 private"
+        required: true
+        default: "private"
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 라이브러리 설치
+        run: pip install --quiet google-api-python-client==2.151.0 google-auth==2.36.0
+      - name: 드라이브에서 받아 유튜브에 올리기
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+          VIDEO_TITLE: ${{ inputs.title }}
+          VIDEO_DESCRIPTION: ${{ inputs.description }}
+          VIDEO_TAGS: ${{ inputs.tags }}
+          VIDEO_PRIVACY: ${{ inputs.privacy }}
+        run: python scripts/yt_upload.py
